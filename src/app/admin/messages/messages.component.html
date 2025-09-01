@@ -1,0 +1,186 @@
+<!-- Admin Messages Component -->
+<div class="min-h-screen" style="background: var(--bg-primary);">
+  <!-- Header -->
+  <div class="border-b p-6" style="border-color: var(--bg-tertiary);">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <h1 class="text-3xl font-bold text-white">Mesajlar</h1>
+        @if (unreadCount() > 0) {
+          <span class="px-3 py-1 bg-red-500 text-white text-sm rounded-full font-semibold">
+            {{ unreadCount() }} yeni
+          </span>
+        }
+      </div>
+      <div class="flex items-center space-x-4">
+        <!-- Navigation Buttons -->
+        <button (click)="navigateToDashboard()" 
+                class="px-4 py-2 bg-neon-blue/20 text-neon-blue rounded-lg hover:bg-neon-blue/30 transition-colors">
+          <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+        </button>
+        <button (click)="navigateToPortfolio()" 
+                class="px-4 py-2 bg-neon-purple/20 text-neon-purple rounded-lg hover:bg-neon-purple/30 transition-colors">
+          <i class="fas fa-briefcase mr-2"></i>Portfolio
+        </button>
+        <button (click)="navigateToServices()" 
+                class="px-4 py-2 bg-neon-green/20 text-neon-green rounded-lg hover:bg-neon-green/30 transition-colors">
+          <i class="fas fa-cogs mr-2"></i>Xidmətlər
+        </button>
+        <button (click)="navigateToSettings()" 
+                class="px-4 py-2 bg-gray-500/20 text-gray-300 rounded-lg hover:bg-gray-500/30 transition-colors">
+          <i class="fas fa-cog mr-2"></i>Ayarlar
+        </button>
+        <button (click)="logout()" 
+                class="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500/30 transition-colors">
+          <i class="fas fa-sign-out-alt mr-2"></i>Çıxış
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex h-full">
+    <!-- Messages List Sidebar -->
+    <div class="w-1/2 border-r" style="border-color: var(--bg-tertiary);">
+      <!-- Filter Tabs -->
+      <div class="p-4 border-b" style="border-color: var(--bg-tertiary);">
+        <div class="flex space-x-2">
+          <button (click)="setFilter('all')" 
+                  [class]="filterStatus() === 'all' ? 'bg-neon-blue text-white' : 'bg-gray-600/20 text-gray-300'"
+                  class="px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+            Hamısı ({{ messages().length }})
+          </button>
+          <button (click)="setFilter('unread')" 
+                  [class]="filterStatus() === 'unread' ? 'bg-neon-blue text-white' : 'bg-gray-600/20 text-gray-300'"
+                  class="px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+            Oxunmamış ({{ unreadCount() }})
+          </button>
+          <button (click)="setFilter('read')" 
+                  [class]="filterStatus() === 'read' ? 'bg-neon-blue text-white' : 'bg-gray-600/20 text-gray-300'"
+                  class="px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+            Oxunmuş
+          </button>
+          <button (click)="setFilter('replied')" 
+                  [class]="filterStatus() === 'replied' ? 'bg-neon-blue text-white' : 'bg-gray-600/20 text-gray-300'"
+                  class="px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+            Cavablanmış
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages List -->
+      <div class="overflow-y-auto h-full">
+        @if (messages().length === 0) {
+          <div class="text-center py-12 px-4">
+            <i class="fas fa-inbox text-6xl text-gray-500 mb-4"></i>
+            <p class="text-gray-400 text-lg">Mesaj yoxdur</p>
+            <p class="text-gray-500">Əlaqə formasından gələn mesajlar burada görünəcək</p>
+          </div>
+        } @else {
+          @for (message of messages(); track trackByMessageId($index, message)) {
+            <div (click)="selectMessage(message)"
+                 [class]="selectedMessage()?.id === message.id ? 'bg-neon-blue/10 border-l-4 border-neon-blue' : 'hover:bg-gray-800/50'"
+                 class="p-4 border-b cursor-pointer transition-colors"
+                 style="border-color: var(--bg-tertiary);">
+              <div class="flex items-start justify-between">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center space-x-2 mb-1">
+                    <h3 class="font-semibold text-white truncate">{{ message.name }}</h3>
+                    <i [class]="getPriorityIcon(message.priority)" 
+                       [class]="getPriorityColor(message.priority)"
+                       class="text-xs"></i>
+                    @if (message.status === 'unread') {
+                      <div class="w-2 h-2 bg-neon-blue rounded-full"></div>
+                    }
+                  </div>
+                  <p class="text-gray-400 text-sm truncate mb-1">{{ message.email }}</p>
+                  <p class="text-gray-300 text-sm font-medium truncate mb-1">{{ message.subject }}</p>
+                  <p class="text-gray-500 text-sm line-clamp-2 mb-2">{{ message.message }}</p>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs px-2 py-1 rounded-full" 
+                          [class]="getStatusBadgeColor(message.status)">
+                      {{ message.status === 'unread' ? 'Oxunmamış' : message.status === 'read' ? 'Oxunmuş' : 'Cavablanmış' }}
+                    </span>
+                    <span class="text-gray-500 text-xs">{{ formatDate(message.date) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+
+    <!-- Message Detail Panel -->
+    <div class="w-1/2 flex flex-col">
+      @if (selectedMessage()) {
+        <div class="flex-1 flex flex-col">
+          <!-- Message Header -->
+          <div class="p-6 border-b" style="border-color: var(--bg-tertiary);">
+            <div class="flex items-start justify-between">
+              <div class="flex-1">
+                <div class="flex items-center space-x-3 mb-2">
+                  <h2 class="text-xl font-bold text-white">{{ selectedMessage()!.name }}</h2>
+                  <i [class]="getPriorityIcon(selectedMessage()!.priority)" 
+                     [class]="getPriorityColor(selectedMessage()!.priority)"></i>
+                  <span class="text-xs px-2 py-1 rounded-full" 
+                        [class]="getStatusBadgeColor(selectedMessage()!.status)">
+                    {{ selectedMessage()!.status === 'unread' ? 'Oxunmamış' : selectedMessage()!.status === 'read' ? 'Oxunmuş' : 'Cavablanmış' }}
+                  </span>
+                </div>
+                <p class="text-neon-blue text-sm mb-1">{{ selectedMessage()!.email }}</p>
+                <p class="text-gray-400 text-sm">{{ formatDate(selectedMessage()!.date) }}</p>
+              </div>
+              <button (click)="closeMessageDetail()" 
+                      class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-times text-xl"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Message Subject -->
+          <div class="p-6 border-b" style="border-color: var(--bg-tertiary);">
+            <h3 class="text-lg font-semibold text-white mb-2">Mövzu:</h3>
+            <p class="text-gray-300">{{ selectedMessage()!.subject }}</p>
+          </div>
+
+          <!-- Message Content -->
+          <div class="flex-1 p-6">
+            <h3 class="text-lg font-semibold text-white mb-4">Mesaj:</h3>
+            <div class="bg-gray-800/50 rounded-lg p-4">
+              <p class="text-gray-300 whitespace-pre-wrap leading-relaxed">{{ selectedMessage()!.message }}</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="p-6 border-t" style="border-color: var(--bg-tertiary);">
+            <div class="flex items-center space-x-3">
+              @if (selectedMessage()!.status === 'unread') {
+                <button (click)="markAsRead(selectedMessage()!.id)" 
+                        class="px-4 py-2 bg-neon-green/20 text-neon-green rounded-lg hover:bg-neon-green/30 transition-colors">
+                  <i class="fas fa-check mr-2"></i>Oxunmuş kimi işarələ
+                </button>
+              }
+              @if (selectedMessage()!.status !== 'replied') {
+                <button (click)="markAsReplied(selectedMessage()!.id)" 
+                        class="px-4 py-2 bg-neon-purple/20 text-neon-purple rounded-lg hover:bg-neon-purple/30 transition-colors">
+                  <i class="fas fa-reply mr-2"></i>Cavablanmış kimi işarələ
+                </button>
+              }
+              <button (click)="deleteMessage(selectedMessage()!.id)" 
+                      class="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500/30 transition-colors">
+                <i class="fas fa-trash mr-2"></i>Sil
+              </button>
+            </div>
+          </div>
+        </div>
+      } @else {
+        <div class="flex-1 flex items-center justify-center">
+          <div class="text-center">
+            <i class="fas fa-envelope-open text-6xl text-gray-500 mb-4"></i>
+            <p class="text-gray-400 text-lg">Mesaj seçin</p>
+            <p class="text-gray-500">Detalları görmək üçün soldan mesaj seçin</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<nav class="navbar" [class.hidden]="isNavbarHidden">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <h2>
+        <a routerLink="/" style="text-decoration: none; color: inherit; cursor: pointer;">
+          WebDream<span>.tech</span>
+        </a>
+      </h2>
+    </div>
+    <ul class="nav-menu" [class.active]="isMenuOpen">
+      <li class="nav-item">
+        <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Home</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/about" class="nav-link" routerLinkActive="active" (click)="closeMenu()">About</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/services" class="nav-link" routerLinkActive="active" (click)="closeMenu()">Services</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/contact" class="nav-link" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+      </li>
+    </ul>
+    <div class="nav-toggle" [class.active]="isMenuOpen" (click)="toggleMenu()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+  </div>
+</nav>

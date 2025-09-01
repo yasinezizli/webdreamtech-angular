@@ -1,0 +1,134 @@
+<div class="admin-dashboard min-h-screen" style="background: var(--bg-primary)">
+  <!-- Admin Header -->
+  <div class="admin-header p-6 border-b" style="background: var(--bg-secondary); border-color: var(--bg-tertiary)">
+    <div class="flex justify-between items-center">
+      <div>
+        <h1 class="text-3xl font-bold text-white mb-2">Admin Dashboard</h1>
+        <p class="text-gray-400">Welcome back! Here's what's happening with WebDream.tech</p>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button 
+          (click)="logout()"
+          class="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500/30 transition-colors">
+          <i class="fas fa-sign-out-alt mr-2"></i>
+          Çıxış
+        </button>
+        <div class="relative">
+          <div class="w-12 h-12 bg-gradient-to-r from-neon-blue to-neon-purple rounded-full flex items-center justify-center">
+            <i class="fas fa-user text-white text-lg"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="p-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="p-6 rounded-xl border transition-all duration-300 hover:shadow-lg hover:shadow-neon-blue/10" 
+           style="background: var(--bg-secondary); border-color: var(--bg-tertiary)">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-400 text-sm">Total Projects</p>
+            <h3 class="text-2xl font-bold text-white">{{ totalProjects() }}</h3>
+          </div>
+          <div class="w-12 h-12 bg-neon-blue/20 rounded-lg flex items-center justify-center">
+            <i class="fas fa-project-diagram text-neon-blue text-xl"></i>
+          </div>
+        </div>
+      </div>
+      <div class="p-6 rounded-xl border transition-all duration-300 hover:shadow-lg hover:shadow-neon-green/10" 
+           style="background: var(--bg-secondary); border-color: var(--bg-tertiary)">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-400 text-sm">Active Clients</p>
+            <h3 class="text-2xl font-bold text-white">{{ activeClients() }}</h3>
+          </div>
+          <div class="w-12 h-12 bg-neon-green/20 rounded-lg flex items-center justify-center">
+            <i class="fas fa-users text-neon-green text-xl"></i>
+          </div>
+        </div>
+      </div>
+      <div class="p-6 rounded-xl border transition-all duration-300 hover:shadow-lg hover:shadow-neon-purple/10" 
+           style="background: var(--bg-secondary); border-color: var(--bg-tertiary)">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-400 text-sm">Messages</p>
+            <h3 class="text-2xl font-bold text-white">{{ pendingMessages() }}</h3>
+          </div>
+          <div class="w-12 h-12 bg-neon-purple/20 rounded-lg flex items-center justify-center">
+            <i class="fas fa-envelope text-neon-purple text-xl"></i>
+          </div>
+        </div>
+      </div>
+      <div class="p-6 rounded-xl border transition-all duration-300 hover:shadow-lg hover:shadow-neon-pink/10" 
+           style="background: var(--bg-secondary); border-color: var(--bg-tertiary)">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-400 text-sm">Revenue</p>
+            <h3 class="text-2xl font-bold text-white">${{ monthlyRevenue() }}</h3>
+          </div>
+          <div class="w-12 h-12 bg-neon-pink/20 rounded-lg flex items-center justify-center">
+            <i class="fas fa-dollar-sign text-neon-pink text-xl"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Quick Actions -->
+      <div class="lg:col-span-1">
+        <div class="p-6 rounded-xl border" style="background: var(--bg-secondary); border-color: var(--bg-tertiary)">
+          <h2 class="text-xl font-semibold text-white mb-6">Quick Actions</h2>
+          <div class="space-y-4">
+            @for (action of quickActions(); track action.title) {
+              <a [routerLink]="action.route" 
+                 class="flex items-center p-4 rounded-lg border transition-all duration-300 hover:border-opacity-50 group"
+                 style="border-color: var(--bg-tertiary)">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center mr-4"
+                     [ngClass]="'bg-' + action.color + '/20'">
+                  <i [class]="action.icon" 
+                     [ngClass]="'text-' + action.color"></i>
+                </div>
+                <span class="text-white group-hover:text-gray-200">{{action.title}}</span>
+                <i class="fas fa-chevron-right text-gray-400 ml-auto group-hover:text-white"></i>
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activities -->
+      <div class="lg:col-span-2">
+        <div class="p-6 rounded-xl border" style="background: var(--bg-secondary); border-color: var(--bg-tertiary)">
+          <h2 class="text-xl font-semibold text-white mb-6">Recent Activities</h2>
+          <div class="space-y-4">
+            @for (activity of recentActivities(); track activity.action) {
+              <div class="flex items-center p-4 rounded-lg" style="background: var(--bg-primary)">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center mr-4"
+                     [ngClass]="{
+                       'bg-neon-blue/20': activity.type === 'project',
+                       'bg-neon-green/20': activity.type === 'message',
+                       'bg-neon-purple/20': activity.type === 'portfolio',
+                       'bg-neon-pink/20': activity.type === 'service'
+                     }">
+                  <i [class]="{
+                       'fas fa-project-diagram text-neon-blue': activity.type === 'project',
+                       'fas fa-envelope text-neon-green': activity.type === 'message',
+                       'fas fa-image text-neon-purple': activity.type === 'portfolio',
+                       'fas fa-cog text-neon-pink': activity.type === 'service'
+                     }"></i>
+                </div>
+                <div class="flex-1">
+                  <p class="text-white">{{activity.action}}</p>
+                  <p class="text-gray-400 text-sm">{{activity.time}}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

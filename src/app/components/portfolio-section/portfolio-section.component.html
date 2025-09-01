@@ -1,0 +1,76 @@
+<section id="portfolio" class="portfolio">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ sectionConfig().title }}</h2>
+      <p>{{ sectionConfig().subtitle }}</p>
+    </div>
+    @if (sectionConfig().showFilters) {
+      <div class="portfolio-filter">
+        <button 
+          class="filter-btn" 
+          [class.active]="activeFilter === 'all'"
+          (click)="filterPortfolio('all')">
+          All Projects
+        </button>
+        @for (category of categories(); track category) {
+          <button 
+            class="filter-btn" 
+            [class.active]="activeFilter === category"
+            (click)="filterPortfolio(category)">
+            {{ getCategoryDisplayName(category) }}
+          </button>
+        }
+      </div>
+    }
+    <div class="portfolio-grid">
+      <div class="portfolio-item" *ngFor="let item of filteredItems()" (click)="openProjectDetail(item)">
+        <div class="portfolio-image">
+          <div class="image-placeholder" [ngClass]="item.image">
+            <i [class]="item.icon || 'fas fa-code'"></i>
+            <div class="portfolio-overlay">
+              <div class="overlay-content">
+                <h4>{{ item.title }}</h4>
+                <p>{{ item.description }}</p>
+                <div class="portfolio-links">
+                  <button class="portfolio-link" (click)="$event.stopPropagation(); openProjectDetail(item)">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="portfolio-link" *ngIf="item.url" (click)="$event.stopPropagation(); openExternalLink(item.url)">
+                    <i class="fas fa-external-link-alt"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <div class="portfolio-header">
+            <h3>{{ item.title }}</h3>
+            <span class="portfolio-category">{{ item.category | titlecase }}</span>
+          </div>
+          <p>{{ item.description }}</p>
+          <div class="portfolio-stats" *ngIf="item.stats">
+            <span *ngFor="let stat of item.stats">
+              <i [class]="stat.icon"></i> {{ stat.text }}
+            </span>
+          </div>
+          <div class="portfolio-tags" *ngIf="item.tags">
+            <span *ngFor="let tag of item.tags">{{ tag }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-cta">
+      <h3>Ready to Create Something Amazing?</h3>
+      <p>Let's discuss your project and bring your vision to life</p>
+      <button class="btn btn-primary" (click)="scrollToContact()">Start Your Project</button>
+    </div>
+
+    <!-- Portfolio Detail Modal -->
+    <app-portfolio-detail 
+      [item]="selectedItem()"
+      [isVisible]="showDetailModal()"
+      (close)="closeDetailModal()">
+    </app-portfolio-detail>
+  </div>
+</section>

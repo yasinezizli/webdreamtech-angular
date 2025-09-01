@@ -1,0 +1,118 @@
+<!-- Portfolio Detail Modal -->
+@if (isVisible && item) {
+  <div class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4" (click)="closeModal()">
+    <div class="max-w-4xl w-full bg-gray-900 rounded-xl overflow-hidden" (click)="$event.stopPropagation()" style="background: var(--bg-secondary)">
+      <!-- Modal Header -->
+      <div class="flex justify-between items-center p-6 border-b" style="border-color: var(--bg-tertiary)">
+        <div>
+          <h2 class="text-2xl font-bold text-white mb-2">{{item.title}}</h2>
+          <span class="px-3 py-1 text-sm rounded-full"
+                [ngClass]="{
+                  'bg-neon-blue/20 text-neon-blue': item.category === 'ecommerce',
+                  'bg-neon-green/20 text-neon-green': item.category === 'corporate',
+                  'bg-neon-purple/20 text-neon-purple': item.category === 'webapp'
+                }">
+            {{item.category | titlecase}}
+          </span>
+        </div>
+        <button 
+          (click)="closeModal()"
+          class="w-10 h-10 rounded-full bg-gray-700 hover:bg-gray-600 flex items-center justify-center text-gray-300 hover:text-white transition-colors">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 max-h-96 overflow-y-auto">
+        <!-- Project Image -->
+        <div class="mb-6">
+          <div class="aspect-video bg-gray-800 rounded-lg flex items-center justify-center mb-4">
+            @if (item.image && item.image !== '/assets/default-portfolio.jpg') {
+              <img [src]="item.image" [alt]="item.title" class="w-full h-full object-cover rounded-lg">
+            } @else {
+              <div class="text-center">
+                <i [class]="item.icon || 'fas fa-code'" class="text-6xl text-gray-500 mb-4"></i>
+                <p class="text-gray-400">Proyekt şəkli</p>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Project Description -->
+        <div class="mb-6">
+          <h3 class="text-lg font-semibold text-white mb-3">Proyekt Haqqında</h3>
+          <p class="text-gray-300 leading-relaxed">{{item.description}}</p>
+        </div>
+
+        <!-- Technologies Used -->
+        @if (item.technologies && item.technologies.length > 0) {
+          <div class="mb-6">
+            <h3 class="text-lg font-semibold text-white mb-3">İstifadə Edilən Texnologiyalar</h3>
+            <div class="flex flex-wrap gap-2">
+              @for (tech of item.technologies; track tech) {
+                <span class="px-3 py-1 bg-neon-blue/20 text-neon-blue rounded-full text-sm">
+                  {{tech}}
+                </span>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Project Stats -->
+        @if (item.stats && item.stats.length > 0) {
+          <div class="mb-6">
+            <h3 class="text-lg font-semibold text-white mb-3">Proyekt Statistikaları</h3>
+            <div class="grid grid-cols-2 gap-4">
+              @for (stat of item.stats; track stat.text) {
+                <div class="flex items-center space-x-3 p-3 bg-gray-800/50 rounded-lg">
+                  <i [class]="stat.icon" class="text-neon-green text-xl"></i>
+                  <span class="text-gray-300">{{stat.text}}</span>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Project Details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <h4 class="text-white font-medium mb-2">Kateqoriya</h4>
+            <p class="text-gray-400">{{item.category | titlecase}}</p>
+          </div>
+          <div>
+            <h4 class="text-white font-medium mb-2">Status</h4>
+            <span class="px-2 py-1 text-xs rounded-full"
+                  [ngClass]="{
+                    'bg-neon-green/20 text-neon-green': item.status === 'published',
+                    'bg-neon-yellow/20 text-neon-yellow': item.status === 'draft'
+                  }">
+              {{item.status === 'published' ? 'Dərc edilib' : 'Qaralama'}}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-6 border-t flex justify-between items-center" style="border-color: var(--bg-tertiary)">
+        <div class="text-gray-400 text-sm">
+          Yaradılma tarixi: {{item.createdAt | date:'dd/MM/yyyy'}}
+        </div>
+        <div class="flex space-x-4">
+          @if (item.url) {
+            <button 
+              (click)="openProjectUrl()"
+              class="px-6 py-2 bg-gradient-to-r from-neon-blue to-neon-purple text-white rounded-lg hover:shadow-lg hover:shadow-neon-blue/20 transition-all duration-300">
+              <i class="fas fa-external-link-alt mr-2"></i>
+              Proyekti Görün
+            </button>
+          }
+          <button 
+            (click)="closeModal()"
+            class="px-6 py-2 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors">
+            Bağla
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,18 @@
+/* Portfolio Management Styles */
+.portfolio-management {
+  font-family: 'Inter', sans-serif;
+}
+
+.portfolio-card {
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.bg-neon-yellow\/20 {
+  background-color: rgba(255, 255, 0, 0.2);
+}
+
+.text-neon-yellow {
+  color: #ffff00;
+}

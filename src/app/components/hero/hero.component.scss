@@ -1,0 +1,492 @@
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-primary);
+  margin-top: 5rem;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Cyberpunk Code Rain Effect */
+.hero-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+  animation: pulse-glow 4s ease-in-out infinite alternate;
+}
+
+.hero-shapes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  animation: float 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.shape-1 {
+  width: 150px;
+  height: 150px;
+  top: 10%;
+  left: -10%;
+  animation-delay: 0s;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+  box-shadow: 0 0 50px rgba(0, 212, 255, 0.2);
+  z-index: 1;
+}
+
+.shape-2 {
+  width: 120px;
+  height: 120px;
+  top: 75%;
+  right: -8%;
+  animation-delay: 5s;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+  box-shadow: 0 0 50px rgba(168, 85, 247, 0.2);
+  z-index: 2;
+}
+
+.shape-3 {
+  width: 80px;
+  height: 80px;
+  bottom: 35%;
+  left: 5%;
+  animation-delay: 10s;
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+  box-shadow: 0 0 50px rgba(0, 255, 136, 0.2);
+  z-index: 3;
+}
+
+.shape-4 {
+  width: 130px;
+  height: 130px;
+  top: 15%;
+  right: 15%;
+  animation-delay: 15s;
+  background: radial-gradient(circle, rgba(255, 0, 128, 0.1) 0%, transparent 70%);
+  box-shadow: 0 0 50px rgba(255, 0, 128, 0.2);
+  z-index: 4;
+}
+
+.hero-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  animation: particle-float 15s linear infinite;
+  pointer-events: none;
+}
+
+.particle-1 { top: 15%; left: 5%; animation-delay: 0s; }
+.particle-2 { top: 35%; left: 85%; animation-delay: 3s; }
+.particle-3 { top: 75%; left: 15%; animation-delay: 6s; }
+.particle-4 { top: 25%; left: 65%; animation-delay: 9s; }
+.particle-5 { top: 85%; left: 75%; animation-delay: 12s; }
+.particle-6 { top: 5%; left: 95%; animation-delay: 15s; }
+
+/* Modern Grid Pattern */
+.modern-grid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background-image: 
+    linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 20s linear infinite;
+}
+
+/* Tech Stack Cards */
+.tech-stack-cards {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.stack-card {
+  position: absolute;
+  background: rgba(26, 26, 46, 0.98);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(0, 212, 255, 0.7);
+  border-radius: 12px;
+  padding: 1.2rem;
+  width: 150px;
+  text-align: center;
+  animation: floatStack 8s ease-in-out infinite;
+  transition: all 0.3s ease;
+  box-shadow: 0 12px 35px rgba(0, 212, 255, 0.4);
+}
+
+.stack-card:hover {
+  transform: translateY(-5px) scale(1.05);
+  border-color: var(--neon-blue);
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+}
+
+.stack-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.5rem;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: white;
+}
+
+.stack-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--neon-blue);
+  margin-bottom: 0.4rem;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.stack-card p {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.card-frontend {
+  top: 10%;
+  left: -2%;
+  animation-delay: 0s;
+  z-index: 10;
+}
+
+.card-backend {
+  top: 10%;
+  right: -2%;
+  animation-delay: 2s;
+  z-index: 11;
+}
+
+.card-database {
+  bottom: 10%;
+  left: -2%;
+  animation-delay: 4s;
+  z-index: 12;
+}
+
+.card-cloud {
+  bottom: 10%;
+  right: -2%;
+  animation-delay: 6s;
+  z-index: 13;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 100;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  color: white;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  color: var(--neon-blue);
+  text-align: left;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.hero-description {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  color: #e2e8f0;
+  line-height: 1.7;
+  max-width: 90%;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--neon-green);
+  margin-bottom: 0.25rem;
+  text-shadow: var(--glow-green);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.hero-trust {
+  text-align: left;
+}
+
+.trust-text {
+  display: block;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.trust-logos {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.trust-logo {
+  font-size: 1.1rem;
+  font-weight: 600;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.trust-logo:hover {
+  opacity: 1;
+}
+
+/* Hero Visual */
+.hero-visual {
+  position: relative;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-main-visual {
+  position: relative;
+  z-index: 8;
+}
+
+.visual-container {
+  position: relative;
+  transform: perspective(1000px) rotateY(-15deg) rotateX(10deg);
+  animation: float 6s ease-in-out infinite;
+}
+
+.browser-mockup {
+  width: 400px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.browser-header {
+  height: 40px;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.browser-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot.red { background: #ef4444; }
+.dot.yellow { background: #f59e0b; }
+.dot.green { background: #10b981; }
+
+.browser-url {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.browser-content {
+  height: 260px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mockup-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  opacity: 0.1;
+}
+
+.mockup-elements {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+}
+
+.element {
+  position: absolute;
+  border-radius: 8px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.element-1 {
+  width: 60%;
+  height: 20px;
+  background: linear-gradient(45deg, var(--neon-green), var(--neon-blue));
+  top: 0;
+  left: 0;
+}
+
+.element-2 {
+  width: 40%;
+  height: 15px;
+  background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+  top: 40px;
+  left: 0;
+  animation-delay: 1s;
+}
+
+.element-3 {
+  width: 80%;
+  height: 100px;
+  background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+  bottom: 0;
+  left: 0;
+  animation-delay: 2s;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes floatStack {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes particle-float {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes gridMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .hero-visual {
+    height: 400px;
+    margin-top: 2rem;
+  }
+  
+  .browser-mockup {
+    width: 300px;
+    height: 225px;
+  }
+  
+  .stack-card {
+    width: 120px;
+    padding: 1rem;
+  }
+  
+  .hero-stats {
+    justify-content: center;
+  }
+  
+  .hero-buttons {
+    justify-content: center;
+  }
+  
+  .trust-logos {
+    justify-content: center;
+  }
+}

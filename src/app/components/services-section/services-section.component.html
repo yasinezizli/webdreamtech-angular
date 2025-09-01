@@ -1,0 +1,69 @@
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Services</h2>
+      <p>Comprehensive web solutions tailored to your needs</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" *ngFor="let service of services" (click)="openServiceDetail(service)">
+        <div class="service-icon">
+          <i [class]="service.icon"></i>
+        </div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+        <button class="service-btn" (click)="$event.stopPropagation(); scrollToContact()">
+          Get Started
+        </button>
+      </div>
+    </div>
+
+    <!-- Service Detail Modal -->
+    <div class="service-modal" *ngIf="showServiceModal()" (click)="closeServiceModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>{{ selectedService()?.title }}</h3>
+          <button class="close-btn" (click)="closeServiceModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="service-icon-large">
+            <i [class]="selectedService()?.icon"></i>
+          </div>
+          <p>{{ selectedService()?.description }}</p>
+          <div class="service-features">
+            <h4>What's Included:</h4>
+            <ul>
+              <li *ngIf="selectedService()?.title === 'Web Design'">Custom UI/UX Design</li>
+              <li *ngIf="selectedService()?.title === 'Web Design'">Brand Integration</li>
+              <li *ngIf="selectedService()?.title === 'Web Design'">Responsive Layouts</li>
+              
+              <li *ngIf="selectedService()?.title === 'Web Development'">Modern Framework Development</li>
+              <li *ngIf="selectedService()?.title === 'Web Development'">Database Integration</li>
+              <li *ngIf="selectedService()?.title === 'Web Development'">API Development</li>
+              
+              <li *ngIf="selectedService()?.title === 'Responsive Design'">Mobile-First Approach</li>
+              <li *ngIf="selectedService()?.title === 'Responsive Design'">Cross-Browser Testing</li>
+              <li *ngIf="selectedService()?.title === 'Responsive Design'">Performance Optimization</li>
+              
+              <li *ngIf="selectedService()?.title === 'SEO Optimization'">Keyword Research</li>
+              <li *ngIf="selectedService()?.title === 'SEO Optimization'">On-Page SEO</li>
+              <li *ngIf="selectedService()?.title === 'SEO Optimization'">Analytics Setup</li>
+              
+              <li *ngIf="selectedService()?.title === 'E-commerce'">Payment Gateway Integration</li>
+              <li *ngIf="selectedService()?.title === 'E-commerce'">Inventory Management</li>
+              <li *ngIf="selectedService()?.title === 'E-commerce'">Order Processing</li>
+              
+              <li *ngIf="selectedService()?.title === 'Maintenance'">Security Updates</li>
+              <li *ngIf="selectedService()?.title === 'Maintenance'">Backup Management</li>
+              <li *ngIf="selectedService()?.title === 'Maintenance'">Performance Monitoring</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" (click)="scrollToContact(); closeServiceModal()">
+            Start Your Project
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

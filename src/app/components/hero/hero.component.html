@@ -1,0 +1,76 @@
+<section id="home" class="hero">
+  <div class="hero-background">
+    <!-- Removed colored shapes and particles -->
+  </div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        Rəqəmsal xəyallarınızı Reallığa çevirin
+      </h1>
+      <p class="hero-description">
+        We create stunning, modern websites and web applications that drive results. 
+        From concept to launch, we bring your vision to life with cutting-edge technology and 
+        exceptional design that converts visitors into customers.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item" *ngFor="let stat of stats">
+          <span class="stat-number">{{ stat.number }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      </div>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" (click)="scrollToContact()">
+          <span>Start Your Project</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+        <button class="btn btn-secondary" (click)="scrollToPortfolio()">
+          <i class="fas fa-play"></i>
+          <span>Watch Demo</span>
+        </button>
+      </div>
+      <div class="hero-trust">
+        <span class="trust-text">Trusted by industry leaders</span>
+        <div class="trust-logos">
+          <div class="trust-logo" *ngFor="let logo of trustLogos">{{ logo }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-main-visual">
+        <div class="visual-container">
+          <div class="browser-mockup">
+            <div class="browser-header">
+              <div class="browser-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="browser-url">webdream.tech</div>
+            </div>
+            <div class="browser-content">
+              <div class="mockup-gradient"></div>
+              <div class="mockup-elements">
+                <div class="element element-1"></div>
+                <div class="element element-2"></div>
+                <div class="element element-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modern-grid"></div>
+      <div class="tech-stack-cards">
+        <div 
+          class="stack-card" 
+          [ngClass]="'card-' + (i === 0 ? 'frontend' : i === 1 ? 'backend' : i === 2 ? 'database' : 'cloud')"
+          *ngFor="let tech of techStack; let i = index">
+          <div class="stack-icon">
+            <i [class]="tech.icon"></i>
+          </div>
+          <h4>{{ tech.name }}</h4>
+          <p>{{ tech.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
